@@ -22,7 +22,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          ~/.cargo/bin/uv pip install --system bandit ruff groq pygithub python-dotenv tenacity
+          pip install bandit ruff groq pygithub python-dotenv tenacity
+      
 
       - name: Run audit agent
         env:
@@ -31,3 +32,5 @@ jobs:
           GITHUB_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: python app/agent.py
+
+
