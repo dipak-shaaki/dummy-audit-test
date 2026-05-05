@@ -9,21 +9,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout target repo
         uses: actions/checkout@v4
+
+      - name: Clone audit agent
+        run: git clone https://github.com/dipak-shaaki/github-code-audit-agent.git agent
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install uv
-        run: curl -LsSf https://astral.sh/uv/install.sh | sh
-
       - name: Install dependencies
-        run: |
-          pip install bandit ruff groq pygithub python-dotenv tenacity
-      
+        run: pip install bandit ruff groq pygithub python-dotenv tenacity
 
       - name: Run audit agent
         env:
@@ -31,6 +29,4 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GITHUB_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: python agent.py
-
-
+        run: python agent/app/agent.py
