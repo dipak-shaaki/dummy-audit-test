@@ -1,21 +1,20 @@
-import os
-import subprocess
+import hashlib
+import sqlite3
 
-def run_command(user_input):
-    # dangerous - direct shell injection possible
-    os.system("ls " + user_input)
+def login(username, password):
+    # weak hashing
+    hashed = hashlib.md5(password.encode()).hexdigest()
+    
+    conn = sqlite3.connect("users.db")
+    cursor = conn.cursor()
+    
+    # SQL injection again
+    cursor.execute("SELECT * FROM users WHERE username = '" + username + "'")
+    
+    return cursor.fetchone()
 
-def query_db(user_id):
-    # SQL injection vulnerability
-    query = "SELECT * FROM users WHERE id = " + user_id
-    return query
-
-def load_data(filename):
-    # arbitrary code execution
-    data = eval(open(filename).read())
-    return data
-
-unused_variable = "nobody uses me"
-
-def badly_named(x,y,z,a,b,c):
-    return x+y+z+a+b+c
+def reset_password(email):
+    # hardcoded secret used for token
+    secret = "reset123"
+    token = email + secret
+    return token
