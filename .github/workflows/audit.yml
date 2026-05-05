@@ -22,7 +22,6 @@ jobs:
 
       - name: Install dependencies
         run: |
-          cd /home/runner/work/dummy-audit-test/dummy-audit-test
           ~/.cargo/bin/uv pip install --system bandit ruff groq pygithub python-dotenv tenacity
 
       - name: Run audit agent
